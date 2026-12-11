@@ -8,26 +8,36 @@ A small calculator API built with FastAPI. This branch implements addition only.
 app/
 ├── api/
 │   └── routes/
-│       └── addition.py    # HTTP endpoint
+│       └── addition.py     # HTTP endpoint
 ├── schemas/
-│   └── addition.py        # Request and response models
+│   └── addition.py         # Request and response models
 ├── services/
-│   └── addition.py        # Addition logic
-└── main.py                # FastAPI application
+│   └── addition.py         # Addition logic
+└── main.py                 # FastAPI application
 requirements.txt
+tests/
+└── test_addition.py
 ```
 
 ## Run locally
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
+Using `python -m uvicorn` runs Uvicorn from the active Python environment without relying on the `uvicorn` command being on `PATH`.
+
 Open `http://127.0.0.1:8000/docs` to try the endpoint in Swagger UI.
+
+Run the test suite with:
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Endpoint
 
